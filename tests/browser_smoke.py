@@ -48,6 +48,41 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.set_viewport_size({"width": 320, "height": 800})
+                page.locator('#city').select_option('halifax')
+                assert '?city=halifax' in page.url
+                assert 'cost $1.00 each' in page.inner_text('#total')
+                assert not page.locator('#vancouver-source').is_visible()
+                page.reload()
+                page.locator('#across summary').click()
+                assert page.locator('#ranges button').count()==7
+                page.locator('#ranges button').filter(has_text='Victoria').click()
+                assert page.input_value('#day')=='sat'
+                assert page.input_value('#leave')=='12:30'
+                page.locator('#reset-example').click()
+                assert page.input_value('#day')=='sun'
+                assert '$5.00' in page.inner_text('#prices')
+                page.go_back()
+                assert page.input_value('#city')=='halifax'
+                for city in ['halifax','victoria','regina','saskatoon','winnipeg','fredericton','st-johns']:
+                    page.locator('#city').select_option(city)
+                    assert page.locator('#prices details').count()>0
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),city
+                page.fill('#filter','Water Street')
+                assert page.locator('#prices details').count()>1
+                page.fill('#filter','1392')
+                assert page.locator('#prices details').count()==1
+                assert '$2.00' in page.inner_text('#total')
+                assert '1392' not in page.url
+                page.select_option('#day','holiday')
+                assert '$0.00' in page.inner_text('#total')
+                assert not page.locator('#across').is_visible()
+                page.select_option('#city','vancouver')
+                assert page.locator('#nearby').is_visible()
+                assert page.locator('#vancouver-source').is_visible()
+                page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/?city=halifax#across')
+                page.locator('#ranges button').first.wait_for()
+                assert page.locator('#across').evaluate('el=>el.open')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed")

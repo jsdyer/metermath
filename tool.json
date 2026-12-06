@@ -1,14 +1,24 @@
 {
   "id": "metermath",
   "title": "Meter Math",
-  "description": "Compare entire-visit parking costs and posted restrictions at Vancouver meter zones.",
+  "description": "Compare a parking visit across seven city rate schedules or find nearby Vancouver meters. See when charges start, what changes on weekends and which time limits matter.",
   "category": "money",
   "tags": [
     "parking",
     "Vancouver",
     "meters",
     "rates",
-    "transportation"
+    "transportation",
+    "Victoria",
+    "Halifax",
+    "Dartmouth",
+    "St. John’s",
+    "Fredericton",
+    "Regina",
+    "Saskatoon",
+    "Winnipeg",
+    "street parking",
+    "parking fees"
   ],
   "icon": "receipt-text",
   "url": "/metermath/",
@@ -17,11 +27,11 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "City of Vancouver meter records supply time-of-day rates, duration limits and restrictions.",
-    "cadence": "Daily",
+    "detail": "Vancouver publishes individual meter records. Seven other municipalities publish rate schedules, reviewed separately on December 6, 2026.",
+    "cadence": "Daily for Vancouver. Other city schedules are reviewed manually.",
     "probes": [
       {
-        "label": "Data retrieved",
+        "label": "Vancouver meters retrieved",
         "url": "https://coolcode.ca/metermath/status.json",
         "path": [
           "retrieved"
@@ -30,11 +40,11 @@
           "path": [
             "count"
           ],
-          "unit": "in-service meter records"
+          "unit": "Vancouver meter records"
         }
       },
       {
-        "label": "Meter source update",
+        "label": "Vancouver meter source update",
         "url": "https://coolcode.ca/metermath/status.json",
         "path": [
           "latest"
