@@ -8,6 +8,13 @@ export function metres(lat,lon,y,x){
   const r=Math.PI/180,a=Math.sin((y-lat)*r/2)**2+Math.cos(lat*r)*Math.cos(y*r)*Math.sin((x-lon)*r/2)**2;
   return 12742017.6*Math.asin(Math.sqrt(Math.min(1,a)));
 }
+export function cityMeterURL({meter_id: meter, mobile_payment_number: zone}) {
+  // The live export can reassign object_id. Keep leading zeroes in meter IDs.
+  if (typeof meter !== 'string' || !/^[A-Za-z0-9]+$/.test(meter) ||
+      !Number.isSafeInteger(zone) || zone <= 0) return null;
+  const where = 'meter_id="' + meter + '" AND mobile_payment_number=' + zone;
+  return 'https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-meters/records?where=' + encodeURIComponent(where);
+}
 const dayMap={'7 Days a Week':[0,1,2,3,4,5,6],'Mon-Sat':[1,2,3,4,5,6],'Mon-Fri':[1,2,3,4,5],'Sat-Sun':[0,6],Tuesdays:[2],Wednesdays:[3],Thursdays:[4]};
 const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const parseClock=s=>{

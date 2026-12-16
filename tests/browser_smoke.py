@@ -2,9 +2,11 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +26,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -33,6 +35,11 @@ def main():
                 assert '90 minutes' in page.locator('#summary').inner_text()
                 page.locator('#results summary').first.click()
                 assert page.locator('#results details[open] a').is_visible()
+                card = page.locator('#results details[open]')
+                where = parse_qs(urlsplit(card.locator('a').get_attribute('href')).query)['where'][0]
+                meter = card.locator('p').filter(has_text=' · Meter ').inner_text().split(' · Meter ')[-1]
+                zone = card.locator('summary b').inner_text().removeprefix('Zone ')
+                assert where == f'meter_id="{meter}" AND mobile_payment_number={zone}'
                 page.locator('#start').fill('09:00')
                 page.locator('#end').fill('15:30')
                 page.get_by_role('button',name='Compare this visit').click()

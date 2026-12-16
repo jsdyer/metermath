@@ -1,4 +1,4 @@
-import {places,clock,selectMeters} from './model.mjs';
+import {places,clock,selectMeters,cityMeterURL} from './model.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,css)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(css)e.className=css;return e;};
 const cash=n=>n==null?'Unknown':'$'+n.toFixed(2);
@@ -48,7 +48,14 @@ function render(){
     for(const msg of [...x.blocked,...x.verify])card.append(node('p',msg,'reason'));
     card.append(node('p',r.vehicle_type+' · '+r.meter_head+' · Meter '+r.meter_id));
     for(const p of x.parts){const rate=p.rate===null?'Rate unknown':cash(p.rate)+'/h';card.append(node('p',p.day+' '+clock(p.from)+'–'+clock(p.to)+' · '+(p.to-p.from)+' min × '+rate+(p.rate!==null?' = '+cash((p.to-p.from)*p.rate/60):'')+(p.suffix?' · Limit: '+(p.limit || 'unknown'):' · Outside metered hours')));}
-    const link=node('a','Open the city source row');link.href='https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-meters/records?where='+encodeURIComponent('object_id="'+r.object_id+'"');card.append(link);list.append(card);
+    const url=cityMeterURL(r);
+    if(url){
+      const link=node('a','Check this meter and zone in the current city data');
+      link.href=url;
+      link.referrerPolicy='no-referrer';
+      card.append(link);
+    }else card.append(node('p','No reliable city link for this meter.'));
+    list.append(card);
   }
   $('more').hidden=max>=visible.length;
 }

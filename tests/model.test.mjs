@@ -1,10 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {evaluate,selectMeters,places} from '../web/model.mjs';
+import {evaluate,selectMeters,places,cityMeterURL} from '../web/model.mjs';
 const rows=JSON.parse(fs.readFileSync(new URL('./gallery-2026-11-16.json',import.meta.url)));
 const visit={dow:5,start:1050,end:1140,vehicle:'Any Vehicle',lat:places[0][1],lon:places[0][2],radius:500};
 const r=rows.find(r=>r.mobile_payment_number===60223);
+test('live city links target the meter and payment zone across export renumbering',()=>{
+  const a={object_id:'5',meter_id:'090305',mobile_payment_number:66233};
+  const link=cityMeterURL(a);
+  assert.equal(link,cityMeterURL({...a,object_id:'1199'}));
+  assert.notEqual(link,cityMeterURL({...a,meter_id:'6C25EPB'}));
+  assert.notEqual(link,cityMeterURL({...a,mobile_payment_number:66234}));
+  const url=new URL(link);
+  assert.equal(url.origin,'https://opendata.vancouver.ca');
+  assert.equal(url.searchParams.get('where'),'meter_id="090305" AND mobile_payment_number=66233');
+  assert.equal(cityMeterURL({object_id:'5'}),null);
+  assert.equal(cityMeterURL({...a,meter_id:'" OR 1=1'}),null);
+  assert.equal(cityMeterURL({...a,mobile_payment_number:'66233 OR 1=1'}),null);
+});
 test('Gallery visit splits at 6 p.m.',()=>{
  const options=selectMeters(rows,visit);
  assert.equal(options.find(o=>o.r.mobile_payment_number===60223).cost,7.25);
