@@ -3,8 +3,59 @@
 <link rel="canonical" href="https://coolcode.ca/metermath/">
 </head><body data-tool="{{TOOL_ID}}">
 <a href="#main" class="skip">Skip to calculator</a><nav><a href="https://coolcode.ca/">← CoolCode</a><span>Canadian street parking</span></nav>
-<header><div><p class="eyebrow">Eight municipal parking systems</p><h1>Meter Math</h1><p class="dek">How much will parking cost for your whole visit? Compare nearby Vancouver meters or check another city’s posted rates.</p></div><div class="stamp" aria-hidden="true">P</div></header>
-<main id="main">
+<header>
+  <div>
+    <p class="eyebrow">Eight municipal parking systems</p>
+    <h1>Meter Math</h1>
+    <p class="dek">Estimate parking for your whole visit. Compare nearby Vancouver meters or check another city’s posted rates.</p>
+  </div>
+  <svg class="street" viewBox="0 0 416 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <g class="scene" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="224" cy="100" r="82" fill="#fceac4"/>
+      <g stroke="#8693b2" stroke-width="1.5" fill="#eff2fb">
+        <path d="M26 167v-48h22V83h36V71h33v87m-24-9v-49h40V46h7V35h43v14h7v43h27V77h29v42h26v46"/>
+        <path d="M149 35V24m29 11v-7M66 84V67m0-11v6M78 83v-9m34 11h-13m13 7h-13m23 22h-19m19 8h-19M190 92v39m37-42h10m-10 8h10m-10 8h10m-10 8h10m-10 8h10m-10 8h10m21 4h-20"/>
+        <path d="M182 60h-40m40 9h-40m40 9h-40m40 9h-40m40 9h-40m40 9h-40" stroke-dasharray="4 7" stroke-width="3"/>
+        <path d="M76 95H58m18 11H58m18 11H58m18 11H58m18 11H58" stroke-dasharray="3 10" stroke-width="4"/>
+        <path d="M98 47H49c0-6 6-8 10-7 3-14 22-13 26 0 8-1 11 2 13 7Zm206 31h-55c1-7 7-11 14-10 3-18 27-16 30 2 5 0 10 2 11 8Z" fill="var(--paper)"/>
+      </g>
+      <path d="M11 169H406M37 179h55m30 0h60m30 0h60m30 0h55" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M60 192h18m14 0h164m14 0h119" stroke="#e3a335" stroke-width="3"/>
+      <g stroke="currentColor" stroke-width="2.5">
+        <path d="M36 137c-26-1-24-21-15-26-3-19 9-35 17-35 9 0 19 13 17 29 12 8 13 32-19 32Z" fill="#a3bac5"/>
+        <path d="M37 98v70m0-46 9-9m-9 16-8-9" fill="none"/>
+        <path d="M349 169V86c0-20 12-28 27-28h9" fill="none" stroke-width="4"/>
+        <path d="M367 65q3-11 16-11 12 0 17 11Z" fill="var(--shade)"/>
+        <path d="M372 66h22l-3 6h-16Z" fill="var(--mark)"/>
+        <path d="M381 120V88m-12-1-3 6m31-6 3 6" stroke="#d89a28"/>
+        <path d="M361 167v-4c0-8 8-14 12-14 1-10 8-15 14-15 12 0 14 8 14 15 9 4 10 11 7 18" fill="#a3bac5"/>
+      </g>
+      <g stroke="currentColor" stroke-width="3">
+        <path d="M68 154v-20q0-6 11-8l11-2 24-25q6-5 16-5h46q12 0 18 6l27 25 25 5q9 2 9 12v12q0 3-9 3H78q-10 0-10-3Z" fill="#586eaa"/>
+        <path d="M104 124l17-20q2-2 6-2h20v22Zm50 0v-22h23q6 0 9 4l19 18Z" fill="#eef3ff" stroke-width="2.2"/>
+        <path d="M139 106l-11 14m45-14-11 14m19-14-11 14" stroke="#bfcbeb" stroke-width="3"/>
+        <path d="M133 131h7m18 0h6m-13-4v22m-24 0h62" stroke-width="2"/>
+        <path d="M70 134h8v8h-8Z" stroke-width="2" fill="#f09b66"/>
+        <path d="M239 135h13l2 7h-10Z" stroke-width="2" fill="#fff2bb"/>
+        <g fill="var(--ink)">
+          <circle cx="103" cy="154" r="15"/><circle cx="219" cy="154" r="15"/>
+        </g>
+        <g stroke="#dce2f3" fill="#5d739d" stroke-width="5">
+          <circle cx="103" cy="154" r="6"/><circle cx="219" cy="154" r="6"/>
+        </g>
+      </g>
+      <path d="M293 85v82h7V85" stroke="currentColor" stroke-width="2.5" fill="#9eabc6"/>
+      <path d="M297 119v41" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>
+    </g>
+    <g class="stamp" transform="rotate(-6 296 62)">
+      <rect x="254" y="11" width="88" height="107" rx="11" fill="currentColor"/>
+      <rect x="250" y="7" width="88" height="106" rx="10" stroke="currentColor" stroke-width="5" fill="var(--mark)"/>
+      <path fill-rule="evenodd" d="M274 92V29h23c31 0 31 44 0 44h-9v19Zm14-31h8c13 0 13-20 0-20h-8Z" fill="currentColor"/>
+      <circle cx="294" cy="18" r="2.4"/><circle cx="294" cy="103" r="2.4"/>
+    </g>
+  </svg>
+</header>
+<main id="main" tabindex="-1">
 <div class="picker">
   <label for="city">Where are you parking?</label>
   <select id="city">
