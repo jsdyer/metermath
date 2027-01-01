@@ -60,11 +60,30 @@ def main():
                 assert '?city=halifax' in page.url
                 assert 'cost $1.00 each' in page.inner_text('#total')
                 assert not page.locator('#vancouver-source').is_visible()
+                page.fill('#leave', '11:45')
+                assert 'cost $0.00 each' in page.inner_text('#total')
+                note = page.locator('#halifax-session')
+                note.locator('summary').press('Enter')
+                assert 'HotSpot sessions on file' in note.inner_text()
+                assert 'separate copy' in note.inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                note.screenshot(path=screenshots/'halifax-registration.png')
+                page.fill('#leave', '11:00')
+                assert note.is_hidden()
+                page.fill('#leave', '11:45')
+                assert note.is_visible()
+                page.select_option('#day', 'weekday')
+                assert note.is_hidden()
+                page.select_option('#day', 'sat')
+                page.fill('#leave', '18:45')
+                page.fill('#arrive', '18:00')
+                assert note.is_hidden()
                 page.reload()
                 page.locator('#across summary').click()
                 assert page.locator('#ranges button').count()==7
                 page.locator('#ranges button').filter(has_text='Victoria').click()
                 assert page.input_value('#day')=='sat'
+                assert note.is_hidden()
                 assert page.input_value('#leave')=='12:30'
                 page.locator('#reset-example').click()
                 assert page.input_value('#day')=='sun'

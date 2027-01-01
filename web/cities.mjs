@@ -50,6 +50,7 @@ function display(){
   const start=minute($('arrive').value),end=minute($('leave').value);
   const total=$('total'),list=$('prices');
   total.replaceChildren();list.replaceChildren();$('across').hidden=true;
+  $('halifax-session').hidden=true;
   let rows;
   try{rows=estimate(city,day,start,end);}
   catch(e){total.textContent=e.message;return;}
@@ -63,6 +64,7 @@ function display(){
     node('strong',!fits.length?'Over the listed limits':lo===hi?money(lo):money(lo)+' to '+money(hi)),
     node('p',fits.length+' of '+rows.length+' options priced. '+(lo!==hi?'The difference is '+money(hi-lo)+'. ':'')+'Confirm the limit on your sign.'));
   if(city==='halifax'&&day==='sat'&&start<1080&&end>480){
+    $('halifax-session').hidden=false;
     total.append(node('p','Downtown zones B, C and H cost '+money(rows.find(r=>r.name.startsWith('Zone B')).cents)+' each for this visit. Register during paid hours, even for a free stay. Other listed zones have no Saturday charge.'));
   }
   for(const r of rows){
